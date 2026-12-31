@@ -24,6 +24,7 @@ import AGBoutiqueAdvisory from './components/AGBoutiqueAdvisory';
 import PitchBuilder from './components/PitchBuilder';
 import PrintPreview from './components/PrintPreview';
 import Login from './components/Login';
+import FreelanceProfile from './components/FreelanceProfile';
 
 export default function App() {
   const [lang, setLang] = useState<'vi' | 'en'>('vi');
@@ -83,6 +84,11 @@ export default function App() {
       name: lang === 'vi' ? "Trình Tạo Thư Ngỏ (Pitch)" : "Cover Letter (Pitch)", 
       icon: Compass, 
       desc: lang === 'vi' ? "Trình soạn lập thư giới thiệu đối ngoại tùy biến theo từng tệp đối tác." : "Generate interactive outward-facing pitch cover letters tailored by recipient type." 
+    },
+    {
+      name: lang === 'vi' ? "Hồ sơ dịch vụ" : "Freelance Profile",
+      icon: Briefcase,
+      desc: lang === 'vi' ? "Hồ sơ dịch vụ làm việc từ xa, tách biệt với CV điều hành." : "Remote project services, separate from the executive CV."
     }
   ];
 
@@ -106,7 +112,7 @@ export default function App() {
                 {personalInfo.name}
               </h1>
               <span className="text-[10px] font-mono font-black uppercase tracking-[0.15em] text-amber-600 block mt-1">
-                Executive Portfolio &bull; Capital Advisor
+                {activeTab === 5 ? (lang === 'vi' ? 'Dịch vụ từ xa' : 'Remote Project Services') : 'Executive Portfolio • Capital Advisor'}
               </span>
             </div>
           </div>
@@ -139,6 +145,7 @@ export default function App() {
               </button>
             </div>
 
+            {activeTab !== 5 && <>
             {/* Phone */}
             <button 
               onClick={() => copyToClipboard(personalInfo.phone, "phone")}
@@ -166,6 +173,8 @@ export default function App() {
                 </span>
               ) : null}
             </button>
+
+            </>}
 
             {/* Clear Boardroom Authorization (Logout) */}
             <button 
@@ -254,13 +263,19 @@ export default function App() {
           {activeTab === 4 && (
             <PitchBuilder lang={lang} />
           )}
+
+          {activeTab === 5 && (
+            <FreelanceProfile lang={lang} />
+          )}
         </section>
 
         {/* PRINT ONLY LAYOUT: 
             This section is formatted strictly as document blocks. 
             When window.print() is called, .no-print elements hide, and this pure white layout becomes active. */}
         <section className="hidden print:block bg-white text-neutral-900 border-none p-0 max-w-full">
-          {activeTab === 4 ? (
+          {activeTab === 5 ? (
+            <FreelanceProfile lang={lang} printOnly />
+          ) : activeTab === 4 ? (
             /* Print mode with pitch prepended */
             <div className="space-y-12">
               <PitchBuilder lang={lang} />
@@ -287,7 +302,7 @@ export default function App() {
           </div>
           <div className="text-neutral-500 font-mono text-[10px] text-center md:text-right">
             <span>Copyright &copy; 2026. All rights reserved.</span><br />
-            <span>Executive Dossier: Mr. Ta Minh Nghia</span>
+            <span>{activeTab === 5 ? (lang === 'vi' ? 'Hồ sơ dịch vụ: TIM' : 'Freelance profile: TIM') : 'Executive Dossier: Mr. Ta Minh Nghia'}</span>
           </div>
         </div>
       </footer>
